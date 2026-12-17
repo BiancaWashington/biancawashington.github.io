@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bianca Washington | Digital Communications</title>
+<meta name="description" content="Bianca Washington is a digital communications strategist specializing in email marketing, conference communications, and nonprofit storytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #4f5a3a;
+    --emerald-deep: #363e27;
+    --garnet: #7a1f2b;
+    --gold: #c9a24a;
+    --gold-soft: #e8d6a8;
+    --cream: #faf6ee;
+    --ink: #1d1d1b;
+    --muted: #5b5b55;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  a { color: var(--garnet); }
+  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(54, 62, 39, 0.96);
+    border-bottom: 1px solid rgba(201, 162, 74, 0.35);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .mark { font-family: "Playfair Display", Georgia, serif; color: var(--gold); font-size: 1.3rem; text-decoration: none; letter-spacing: 0.02em; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { color: var(--cream); text-decoration: none; font-size: 0.92rem; letter-spacing: 0.04em; }
+  nav ul a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(circle at 85% 20%, rgba(122, 31, 43, 0.45), transparent 45%), var(--emerald);
+    color: var(--cream);
+    padding: 110px 0 120px;
+  }
+  .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; font-weight: 600; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 700; max-width: 14ch; }
+  .hero h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
+  .hero p.lede { font-size: 1.2rem; max-width: 46ch; margin-top: 26px; color: var(--gold-soft); }
+  .rule { width: 72px; height: 3px; background: var(--gold); margin: 34px 0; }
+  .hero .links a { color: var(--cream); margin-right: 26px; font-weight: 500; text-underline-offset: 5px; text-decoration-color: var(--gold); }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .section-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--emerald); margin-bottom: 14px; }
+  .section-intro { color: var(--muted); max-width: 60ch; margin-bottom: 48px; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+  .about-grid blockquote {
+    font-family: "Playfair Display", Georgia, serif; font-style: italic;
+    font-size: 1.55rem; color: var(--garnet); border-left: 3px solid var(--gold); padding-left: 24px;
+  }
+  .about-grid p + p { margin-top: 18px; }
+
+  /* Work */
+  #work { background: #fff; border-top: 1px solid #ece4d2; border-bottom: 1px solid #ece4d2; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .card {
+    background: var(--cream); border: 1px solid #ece4d2; border-top: 4px solid var(--emerald);
+    padding: 32px 28px; display: flex; flex-direction: column;
+  }
+  .card:nth-child(3n+2) { border-top-color: var(--garnet); }
+  .card:nth-child(3n+3) { border-top-color: var(--gold); }
+  .card .org { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+  .card h3 { font-size: 1.4rem; color: var(--emerald-deep); margin: 10px 0 12px; }
+  .card p { color: var(--muted); font-size: 0.98rem; flex-grow: 1; }
+  .card .thumb { display: block; margin: -32px -28px 24px; height: 240px; overflow: hidden; border-bottom: 1px solid #ece4d2; background: #fff; }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.3s; }
+  .card .thumb:hover img { transform: scale(1.03); }
+  .card a { margin-top: 20px; font-weight: 600; font-size: 0.92rem; text-underline-offset: 4px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px; }
+  .skills h3 { font-size: 1.2rem; color: var(--garnet); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--gold); }
+  .skills ul { list-style: none; color: var(--muted); }
+  .skills li { padding: 5px 0; }
+
+  /* Contact */
+  #contact { background: var(--garnet); color: var(--cream); text-align: center; }
+  #contact .section-title { color: var(--cream); }
+  #contact p { color: var(--gold-soft); max-width: 52ch; margin: 0 auto 32px; }
+  #contact a { color: var(--gold); font-size: 1.15rem; font-weight: 600; margin: 0 16px; text-underline-offset: 5px; }
+
+  footer { background: var(--emerald-deep); color: var(--gold-soft); text-align: center; padding: 26px; font-size: 0.85rem; }
+
+  @media (max-width: 760px) {
+    nav ul { gap: 16px; }
+    nav ul li:nth-child(3) { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 72px 0; }
+    .hero { padding: 80px 0 90px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">BW</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Digital Communications Strategist</p>
+    <h1>Bianca <em>Washington</em></h1>
+    <p class="lede">I build email campaigns, conference communications, and digital content that move mission-driven audiences to act.</p>
+    <div class="rule"></div>
+    <div class="links">
+      <a href="#work">View my work</a>
+      <a href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <blockquote>Clear words, strong design, and the right message at the right moment.</blockquote>
+    <div>
+      <h2 class="section-title">About</h2>
+      <p>I am a digital communications leader who has spent my career helping nonprofits and professional associations reach the people they serve. I currently serve as Deputy Director, Digital Communications at the National Legal Aid and Defender Association (NLADA), where I lead email marketing, conference communications, and digital content as the organization's sole communications staff member.</p>
+      <p>My work spans strategy and execution: I write the copy, build the emails, plan the timelines, and coordinate with the teams who make it all happen. I am open to remote roles in marketing, communications, CRM, and digital account management.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="section-title">Selected Work</h2>
+    <p class="section-intro">A sample of campaigns and projects across conference marketing, email, and digital platforms.</p>
+    <div class="cards">
+
+      <article class="card">
+        <a class="thumb" href="ejc-early-bird.jpg" target="_blank" rel="noopener"><img src="ejc-early-bird.jpg" alt="2024 Equal Justice Conference early bird registration email"></a>
+        <span class="org">American Bar Association and NLADA, 2024</span>
+        <h3>Equal Justice Conference Registration</h3>
+        <p>Deadline-driven registration email for the 2024 ABA/NLADA Equal Justice Conference in Detroit, promoting early bird rates, keynote speakers, and scholarship deadlines.</p>
+        <a href="ejc-early-bird.jpg" target="_blank" rel="noopener">View sample</a>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="nlada-defender-update.jpg" target="_blank" rel="noopener"><img src="nlada-defender-update.jpg" alt="NLADA Defender Member Update newsletter, September 2026"></a>
+        <span class="org">NLADA, 2026</span>
+        <h3>Defender Member Update</h3>
+        <p>Monthly newsletter for public defender members, organized by category: policy updates, upcoming sessions, conference registration, member stories, and training.</p>
+        <a href="nlada-defender-update.jpg" target="_blank" rel="noopener">View sample</a>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="some-social-media-strategy.pdf" target="_blank" rel="noopener"><img src="some-strategy-cover.jpg" alt="First page of the SOME 2020 social media strategy"></a>
+        <span class="org">So Others Might Eat (SOME), 2020</span>
+        <h3>Social Media Strategy</h3>
+        <p>Annual strategy built around SOME's 50th anniversary, with quarterly program themes, content pillars, and growth targets for Twitter, Facebook, and Instagram.</p>
+        <a href="some-social-media-strategy.pdf" target="_blank" rel="noopener">View strategy</a>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="some-wholesome-eats.jpg" target="_blank" rel="noopener"><img style="object-position: center" src="some-wholesome-eats.jpg" alt="Wholesome Eats Instagram Live save-the-date graphic"></a>
+        <span class="org">So Others Might Eat (SOME)</span>
+        <h3>Wholesome Eats on Instagram Live</h3>
+        <p>Save-the-date graphic for a live community cooking class on Instagram, where SOME's wellness team prepared affordable, healthy recipes for everyone to enjoy.</p>
+        <a href="some-wholesome-eats.jpg" target="_blank" rel="noopener">View sample</a>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="nsbe-year-end-appeal.jpg" target="_blank" rel="noopener"><img src="nsbe-year-end-appeal.jpg" alt="NSBE year-end giving email from Executive Director Karl W. Reid"></a>
+        <span class="org">National Society of Black Engineers, 2018</span>
+        <h3>Year-End Giving Appeal</h3>
+        <p>Year-end fundraising email supporting a $50,000 scholarship goal for Black engineering students, with suggested gift levels and a letter from the executive director.</p>
+        <a href="nsbe-year-end-appeal.jpg" target="_blank" rel="noopener">View sample</a>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="nsbe-pci-newsletter.jpg" target="_blank" rel="noopener"><img src="nsbe-pci-newsletter.jpg" alt="NSBE Jr. December advisor newsletter"></a>
+        <span class="org">National Society of Black Engineers, 2018</span>
+        <h3>NSBE Jr. Advisor Newsletter</h3>
+        <p>Monthly newsletter for NSBE Jr. chapter advisors covering webinars, scholarship deadlines, GPA verification, student forms, and staff recruitment.</p>
+        <a href="nsbe-pci-newsletter.jpg" target="_blank" rel="noopener">View sample</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="section-title">What I Do</h2>
+    <p class="section-intro">Strategy, writing, and hands-on production across the digital channels organizations rely on.</p>
+    <div class="skills">
+      <div>
+        <h3>Email Marketing</h3>
+        <ul><li>Campaign strategy</li><li>HTML email builds</li><li>Audience segmentation</li><li>Newsletters</li></ul>
+      </div>
+      <div>
+        <h3>Communications</h3>
+        <ul><li>Conference communications</li><li>Editorial calendars</li><li>Copywriting and editing</li><li>Social media strategy</li></ul>
+      </div>
+      <div>
+        <h3>Digital Platforms</h3>
+        <ul><li>Website content</li><li>Online community platforms</li><li>Mobile app content</li><li>AI tools for communications</li></ul>
+      </div>
+      <div>
+        <h3>Creative</h3>
+        <ul><li>Photography</li><li>Visual storytelling</li><li>Fundraising appeals</li><li>Blog content</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="section-title">Let's Work Together</h2>
+    <p>I am open to remote roles in marketing, communications, and digital strategy. I would love to hear from you.</p>
+    <a href="mailto:bianca.washington@gmail.com">Email me</a>
+    <a href="https://www.linkedin.com/in/biancawashington" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Bianca Washington
+</footer>
+
+</body>
+</html>
